@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Zod speeds itself up with generated code. The content security policy forbids that, so it should not try.
+z.config({ jitless: true });
+
 const time = z.number().int().nonnegative();
 const text = (max: number) => z.string().max(max);
 const webUrl = text(8000).regex(/^https?:\/\//i);
